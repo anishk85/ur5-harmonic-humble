@@ -3,8 +3,7 @@
 This repository contains packages for simulating a UR5 robot with Robotiq 85 gripper in Gazebo Sim (formerly Ignition Gazebo) version 8 (Harmonic) with ROS 2 Humble, including full MoveIt2 integration for motion planning.
 ## Demo
 
-Uploading Untitled design.mp4…
-
+https://github.com/user-attachments/assets/fb791345-10a0-4531-81cc-de890cfed0cc
 
 ## Packages
 
