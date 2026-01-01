@@ -24,7 +24,7 @@
     </visual>
     <collision>
       <geometry>
-        <mesh filename="package://robotiq_description/meshes/robotiq_85_coupler.stl" />
+        <cylinder radius="0.04" length="0.015"/>
       </geometry>
     </collision>
     <inertial>

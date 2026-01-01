@@ -2,7 +2,7 @@
 <robot name="ur5">
   <!--GROUPS-->
   <group name="ur5_manipulator">
-    <chain base_link="base_link" tip_link="ee_link"/>
+    <chain base_link="base_link" tip_link="tool0"/>
   </group>
   
   <group name="gripper">
@@ -106,6 +106,24 @@
   <disable_collisions link1="forearm_link" link2="robotiq_85_left_knuckle_link" reason="Never"/>
   <disable_collisions link1="forearm_link" link2="robotiq_85_right_knuckle_link" reason="Never"/>
   <disable_collisions link1="forearm_link" link2="robotiq_coupler" reason="Never"/>
+  
+  <!-- Upper arm to gripper collisions - CRITICAL FIX -->
+  <disable_collisions link1="upper_arm_link" link2="robotiq_85_base_link" reason="Never"/>
+  <disable_collisions link1="upper_arm_link" link2="robotiq_85_left_finger_link" reason="Never"/>
+  <disable_collisions link1="upper_arm_link" link2="robotiq_85_right_finger_link" reason="Never"/>
+  <disable_collisions link1="upper_arm_link" link2="robotiq_85_left_finger_tip_link" reason="Never"/>
+  <disable_collisions link1="upper_arm_link" link2="robotiq_85_right_finger_tip_link" reason="Never"/>
+  <disable_collisions link1="upper_arm_link" link2="robotiq_85_left_inner_knuckle_link" reason="Never"/>
+  <disable_collisions link1="upper_arm_link" link2="robotiq_85_right_inner_knuckle_link" reason="Never"/>
+  <disable_collisions link1="upper_arm_link" link2="robotiq_85_left_knuckle_link" reason="Never"/>
+  <disable_collisions link1="upper_arm_link" link2="robotiq_85_right_knuckle_link" reason="Never"/>
+  <disable_collisions link1="upper_arm_link" link2="robotiq_coupler" reason="Never"/>
+  
+  <!-- Shoulder to gripper collisions -->
+  <disable_collisions link1="shoulder_link" link2="robotiq_85_base_link" reason="Never"/>
+  <disable_collisions link1="shoulder_link" link2="robotiq_85_left_finger_link" reason="Never"/>
+  <disable_collisions link1="shoulder_link" link2="robotiq_85_right_finger_link" reason="Never"/>
+  <disable_collisions link1="shoulder_link" link2="robotiq_coupler" reason="Never"/>
   
   <disable_collisions link1="robotiq_85_left_finger_link" link2="robotiq_85_left_finger_tip_link" reason="Default"/>
   <disable_collisions link1="robotiq_85_left_finger_link" link2="robotiq_85_left_inner_knuckle_link" reason="Never"/>

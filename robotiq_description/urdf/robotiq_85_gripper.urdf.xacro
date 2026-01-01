@@ -20,7 +20,7 @@
       </visual>
       <collision>
         <geometry>
-          <mesh filename="package://robotiq_description/meshes/collision/robotiq_85_base_link.stl"/>
+          <cylinder radius="0.04" length="0.1"/>
         </geometry>
       </collision>
       <inertial>
@@ -57,7 +57,7 @@
       </visual>
       <collision>
         <geometry>
-          <mesh filename="package://robotiq_description/meshes/collision/robotiq_85_knuckle_link.stl"/>
+          <box size="0.03 0.03 0.03"/>
         </geometry>
       </collision>
       <inertial>
@@ -77,7 +77,7 @@
       </visual>
       <collision>
         <geometry>
-          <mesh filename="package://robotiq_description/meshes/collision/robotiq_85_knuckle_link.stl"/>
+          <box size="0.03 0.03 0.03"/>
         </geometry>
       </collision>
       <inertial>
@@ -109,7 +109,7 @@
       </visual>
       <collision>
         <geometry>
-          <mesh filename="package://robotiq_description/meshes/collision/robotiq_85_finger_link.stl"/>
+          <box size="0.03 0.03 0.03"/>
         </geometry>
       </collision>
       <inertial>
@@ -129,7 +129,7 @@
       </visual>
       <collision>
         <geometry>
-          <mesh filename="package://robotiq_description/meshes/collision/robotiq_85_finger_link.stl"/>
+          <box size="0.03 0.03 0.03"/>
         </geometry>
       </collision>
       <inertial>
@@ -167,7 +167,7 @@
       </visual>
       <collision>
         <geometry>
-          <mesh filename="package://robotiq_description/meshes/collision/robotiq_85_inner_knuckle_link.stl"/>
+          <box size="0.03 0.03 0.03"/>
         </geometry>
       </collision>
       <inertial>
@@ -186,7 +186,7 @@
       </visual>
       <collision>
         <geometry>
-          <mesh filename="package://robotiq_description/meshes/collision/robotiq_85_inner_knuckle_link.stl"/>
+          <box size="0.03 0.03 0.03"/>
         </geometry>
       </collision>
       <inertial>
@@ -225,7 +225,7 @@
       </visual>
       <collision>
         <geometry>
-          <mesh filename="package://robotiq_description/meshes/collision/robotiq_85_finger_tip_link.stl"/>
+          <box size="0.02 0.02 0.02"/>
         </geometry>
       </collision>
       <inertial>
@@ -245,7 +245,7 @@
       </visual>
       <collision>
         <geometry>
-          <mesh filename="package://robotiq_description/meshes/collision/robotiq_85_finger_tip_link.stl"/>
+          <box size="0.02 0.02 0.02"/>
         </geometry>
       </collision>
       <inertial>
@@ -270,6 +270,39 @@
       <mu1>1.0</mu1>
       <mu2>1.0</mu2>
       <minDepth>0.001</minDepth>
+    </gazebo>
+
+    <gazebo>
+      <plugin filename="gz-sim-mimic-joint-system" name="gz::sim::systems::MimicJoint">
+        <joint>${prefix}robotiq_85_right_knuckle_joint</joint>
+        <mimic_joint>${prefix}robotiq_85_left_knuckle_joint</mimic_joint>
+        <multiplier>1.0</multiplier>
+        <offset>0.0</offset>
+      </plugin>
+      <plugin filename="gz-sim-mimic-joint-system" name="gz::sim::systems::MimicJoint">
+        <joint>${prefix}robotiq_85_left_inner_knuckle_joint</joint>
+        <mimic_joint>${prefix}robotiq_85_left_knuckle_joint</mimic_joint>
+        <multiplier>1.0</multiplier>
+        <offset>0.0</offset>
+      </plugin>
+      <plugin filename="gz-sim-mimic-joint-system" name="gz::sim::systems::MimicJoint">
+        <joint>${prefix}robotiq_85_right_inner_knuckle_joint</joint>
+        <mimic_joint>${prefix}robotiq_85_left_knuckle_joint</mimic_joint>
+        <multiplier>1.0</multiplier>
+        <offset>0.0</offset>
+      </plugin>
+      <plugin filename="gz-sim-mimic-joint-system" name="gz::sim::systems::MimicJoint">
+        <joint>${prefix}robotiq_85_left_finger_tip_joint</joint>
+        <mimic_joint>${prefix}robotiq_85_left_knuckle_joint</mimic_joint>
+        <multiplier>-1.0</multiplier>
+        <offset>0.0</offset>
+      </plugin>
+      <plugin filename="gz-sim-mimic-joint-system" name="gz::sim::systems::MimicJoint">
+        <joint>${prefix}robotiq_85_right_finger_tip_joint</joint>
+        <mimic_joint>${prefix}robotiq_85_left_knuckle_joint</mimic_joint>
+        <multiplier>-1.0</multiplier>
+        <offset>0.0</offset>
+      </plugin>
     </gazebo>
     
     <xacro:robotiq_85_gripper_transmission prefix="${prefix}" />
